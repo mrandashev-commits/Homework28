@@ -7,10 +7,16 @@ public class Main {
         var cats = Cat.makeCats(10);
         Printer.print(cats);
 
-        // А сюда добавьте код, который будет сортировать коллекцию котов
-        // используйте лямбда-выражения и ссылки на методы
-        // cats.sort(?);
-        // Printer.print(cats);
-    }
+        cats.sort(Cat::byBreed);
+        Printer.print(cats);
 
+        cats.sort(Cat::byNameAndAge);
+        Printer.print(cats);
+
+        cats.removeIf(cat -> cat.getColor() == Cat.Color.GINGER);
+        Printer.print(cats);
+
+        cats.removeIf(cat -> cat.getName().length() == 5);
+        Printer.print(cats);
+    }
 }
